@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - PlacementPro</title>
+  <meta name="description" content="Create a student account on PlacementPro, track mock test metrics, unlock achievement badges, and organize your prep roadmap.">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .auth-container {
+      max-width: 500px;
+      margin-top: 100px;
+      margin-bottom: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="d-flex flex-column align-items-center">
+      <div class="spinner-glass mb-3"></div>
+      <h5 class="text-white fw-bold">Opening Registration...</h5>
+    </div>
+  </div>
+
+  <!-- Navbar Placeholder -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- Main Container -->
+  <div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    
+    <div class="auth-container w-100 slide-up">
+      <div class="glass-panel p-4 p-md-5">
+        
+        <div class="text-center mb-4">
+          <div class="fs-1 text-purple mb-2">
+            <i class="bi bi-person-plus-fill"></i>
+          </div>
+          <h3 class="text-white fw-bold">Create Account</h3>
+          <p class="text-secondary small">Register for the Placement Portal</p>
+        </div>
+
+        <form id="register-form-handler" onsubmit="handleUserRegister(event)">
+          
+          <div class="mb-3">
+            <label class="form-label text-secondary small">Full Name</label>
+            <input type="text" class="form-control glass-input text-white" id="reg-name" placeholder="John Doe" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label text-secondary small">Email Address</label>
+            <input type="email" class="form-control glass-input text-white" id="reg-email" placeholder="john.doe@email.com" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label text-secondary small">Password</label>
+            <input type="password" class="form-control glass-input text-white" id="reg-password" placeholder="••••••••" required>
+          </div>
+
+          <div class="row g-2 mb-4">
+            <div class="col-12">
+              <label class="form-label text-secondary small">College/University Name</label>
+              <input type="text" class="form-control glass-input text-white" id="reg-college" placeholder="State Engineering College" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label text-secondary small">Branch/Major</label>
+              <input type="text" class="form-control glass-input text-white" id="reg-branch" placeholder="e.g. Computer Science" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label text-secondary small">Graduation Year</label>
+              <input type="number" class="form-control glass-input text-white" id="reg-batch" placeholder="2027" min="2023" max="2035" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary-glass w-100 py-3 mb-3"><i class="bi bi-person-plus-fill me-2"></i>Sign Up</button>
+
+        </form>
+
+        <div class="text-center mt-3 text-secondary small">
+          Already have an account? <a href="login.html" class="text-cyan fw-semibold">Login Here</a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer Placeholder -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Scroll-to-Top Button -->
+  <button id="backToTop" class="btn"><i class="bi bi-arrow-up-short"></i></button>
+
+  <!-- JS Dependencies -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    function handleUserRegister(event) {
+      event.preventDefault();
+      
+      const name = document.getElementById('reg-name').value;
+      const email = document.getElementById('reg-email').value;
+      const pass = document.getElementById('reg-password').value;
+      const college = document.getElementById('reg-college').value;
+      const branch = document.getElementById('reg-branch').value;
+      const batch = document.getElementById('reg-batch').value;
+
+      // Basic Validation
+      if (!name || !email.includes('@') || pass.length < 4) {
+        showNotification('Validation Error', 'Password must be at least 4 characters.', 'danger');
+        return;
+      }
+
+      // Fetch existing and append
+      const registered = JSON.parse(localStorage.getItem('users_list')) || [];
+      
+      if(registered.some(u => u.email === email)) {
+        showNotification('Duplicate Account', 'Email already registered. Try logging in!', 'warning');
+        return;
+      }
+
+      const newUser = { name, email, pass, college, branch, batch };
+      registered.push(newUser);
+      
+      localStorage.setItem('users_list', JSON.stringify(registered));
+      
+      // Auto login
+      localStorage.setItem('currentUser', JSON.stringify({
+        name, college, branch, batch, streak: 1
+      }));
+
+      showNotification('Success', 'Profile created! Redirecting to Dashboard...', 'success');
+      setTimeout(() => window.location.href = 'dashboard.html', 1200);
+    }
+  </script>
+
+  <!-- App JS Files -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

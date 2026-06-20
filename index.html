@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlacementPro - Premium Placement Preparation Portal</title>
+  <meta name="description" content="Prepare for campus placements, interviews, and coding tests. Practice aptitude questions, technical MCQs, build custom resumes, and track progress.">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .hero-stat-box {
+      border-right: 1px solid var(--glass-border);
+    }
+    @media(max-width: 768px) {
+      .hero-stat-box {
+        border-right: none;
+        border-bottom: 1px solid var(--glass-border);
+        padding-bottom: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="d-flex flex-column align-items-center">
+      <div class="spinner-glass mb-3"></div>
+      <h5 class="text-white fw-bold">Loading PlacementPro...</h5>
+    </div>
+  </div>
+
+  <!-- Navbar Placeholder -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- Hero Section -->
+  <section class="container" style="margin-top: 140px; margin-bottom: 60px;">
+    <div class="row align-items-center g-5 slide-up">
+      <!-- Intro text -->
+      <div class="col-lg-7">
+        <span class="badge bg-cyan-glass text-cyan mb-3 px-3 py-2"><i class="bi bi-rocket-takeoff-fill me-1"></i>Next-Gen Placement Platform</span>
+        <h1 class="display-4 fw-bold text-white mb-3" style="font-family: var(--font-heading); line-height: 1.1;">
+          Crack Your Dream <span class="bg-gradient text-transparent bg-clip-text" style="background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Campus Placement</span> and Internships
+        </h1>
+        <p class="text-secondary fs-5 mb-4 col-md-11" style="line-height: 1.6;">
+          Your personal preparation companion. Practice 1000+ custom aptitude and coding MCQs, build ATS-optimized resumes, explore target company roadmaps, and take timed mock tests.
+        </p>
+
+        <!-- Search Bar -->
+        <div class="glass-panel p-2 mb-4 col-md-11">
+          <form onsubmit="handleGlobalSearch(event)">
+            <div class="input-group">
+              <span class="input-group-text bg-transparent border-0 text-secondary"><i class="bi bi-search"></i></span>
+              <input type="text" class="form-control glass-input border-0 text-white" id="global-search-input" placeholder="Search topics, questions, or companies (e.g. TCS, DBMS, OOP)...">
+              <button type="submit" class="btn btn-primary-glass px-4">Search</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Action CTAs -->
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="mocktest.html" class="btn btn-primary-glass px-4 py-3"><i class="bi bi-play-circle-fill me-2"></i>Attempt Free Mock Exam</a>
+          <a href="resume.html" class="btn btn-secondary-glass px-4 py-3"><i class="bi bi-file-earmark-person me-2"></i>Design Custom Resume</a>
+        </div>
+      </div>
+
+      <!-- Illustrated Cards Widget (Visual right panel) -->
+      <div class="col-lg-5">
+        <div class="glass-panel p-4 position-relative overflow-hidden" style="background: linear-gradient(135deg, rgba(6,182,212,0.05) 0%, rgba(114,9,183,0.05) 100%); min-height: 380px;">
+          <!-- Floating mini widgets -->
+          <div class="glass-panel p-3 mb-3 border-start border-success border-3 fade-in" style="transform: rotate(-1deg);">
+            <div class="d-flex align-items-center gap-3">
+              <div class="fs-3 text-success"><i class="bi bi-shield-check"></i></div>
+              <div>
+                <h6 class="text-white mb-0 fw-bold">Tab Lock Protection</h6>
+                <small class="text-secondary text-wrap">Simulates actual focus monitoring constraints.</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel p-3 mb-3 border-start border-cyan border-3 fade-in" style="transform: rotate(1deg); animation-delay: 0.1s;">
+            <div class="d-flex align-items-center gap-3">
+              <div class="fs-3 text-cyan"><i class="bi bi-award-fill"></i></div>
+              <div>
+                <h6 class="text-white mb-0 fw-bold">Dynamic Badges & Achievements</h6>
+                <small class="text-secondary text-wrap">Earn points as you complete study planner goals.</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel p-3 border-start border-purple border-3 fade-in" style="transform: rotate(-0.5deg); animation-delay: 0.2s;">
+            <div class="d-flex align-items-center gap-3">
+              <div class="fs-3 text-purple"><i class="bi bi-code-slash"></i></div>
+              <div>
+                <h6 class="text-white mb-0 fw-bold">1000+ Dynamic MCQs</h6>
+                <small class="text-secondary text-wrap">Curated libraries with runtime execution walk-throughs.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Placement Stats banner -->
+  <section class="container mb-5 slide-up" style="animation-delay: 0.05s;">
+    <div class="glass-panel p-4 py-5 text-center">
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-3 hero-stat-box">
+          <h2 class="text-cyan fw-bold mb-1">50K+</h2>
+          <p class="text-secondary mb-0 small">Students Prepared</p>
+        </div>
+        <div class="col-md-3 hero-stat-box">
+          <h2 class="text-purple fw-bold mb-1">94.8%</h2>
+          <p class="text-secondary mb-0 small">Clearing Ratio</p>
+        </div>
+        <div class="col-md-3 hero-stat-box">
+          <h2 class="text-warning fw-bold mb-1">Rs 8.5 LPA</h2>
+          <p class="text-secondary mb-0 small">Average Starting Package</p>
+        </div>
+        <div class="col-md-3">
+          <h2 class="text-success fw-bold mb-1">250+</h2>
+          <p class="text-secondary mb-0 small">Partner College Campuses</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Companies logo slider slider placeholder -->
+  <section class="container mb-5 py-3 slide-up" style="animation-delay: 0.1s;">
+    <div class="glass-panel p-4">
+      <h5 class="text-white mb-4 fw-bold text-center"><i class="bi bi-building me-2 text-cyan"></i>Prepare for Top Technical Recruiters</h5>
+      <div class="row g-3 justify-content-center text-center align-items-center">
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="company.html" class="glass-panel p-3 d-block text-secondary small fw-semibold"><i class="bi bi-google me-2 text-danger"></i>Google</a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="company.html" class="glass-panel p-3 d-block text-secondary small fw-semibold"><i class="bi bi-cart4 me-2 text-warning"></i>Amazon</a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="company.html" class="glass-panel p-3 d-block text-secondary small fw-semibold"><i class="bi bi-building-fill me-2 text-cyan"></i>TCS</a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="company.html" class="glass-panel p-3 d-block text-secondary small fw-semibold"><i class="bi bi-building-fill-gear me-2 text-purple"></i>Infosys</a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="company.html" class="glass-panel p-3 d-block text-secondary small fw-semibold"><i class="bi bi-building-fill-up me-2 text-info"></i>Wipro</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Success stories -->
+  <section class="container mb-5 slide-up" style="animation-delay: 0.15s;">
+    <h3 class="text-white mb-4 fw-bold"><i class="bi bi-heart-fill me-2 text-danger"></i>Stories from Placed Candidates</h3>
+    <div class="row g-4" id="testimonials-feed-box">
+      <!-- testmonials loaded by data.js -->
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="container mb-5 slide-up" style="animation-delay: 0.2s;">
+    <div class="glass-panel p-4">
+      <h3 class="text-white mb-4 fw-bold text-center"><i class="bi bi-question-circle me-2 text-cyan"></i>Frequently Asked Questions</h3>
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="accordion accordion-flush" id="faqAccordion">
+            
+            <div class="accordion-item bg-transparent border-bottom border-secondary border-opacity-10 py-3">
+              <h2 class="accordion-header" id="faq-h1">
+                <button class="accordion-button collapsed bg-transparent text-white border-0" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c1">
+                  How does the Mock Test Focus Lock feature work?
+                </button>
+              </h2>
+              <div id="faq-c1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small" style="line-height: 1.6;">
+                  When you initiate our full mock placement test, a security observer listens for browser window focus state changes. If you switch tabs, check other screens, or exit full screen, the system logs a security warning. On the third switch, your exam automatically submits immediately to simulate secure university placement tests.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item bg-transparent border-bottom border-secondary border-opacity-10 py-3">
+              <h2 class="accordion-header" id="faq-h2">
+                <button class="accordion-button collapsed bg-transparent text-white border-0" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c2">
+                  Does it save my resume data and practice history?
+                </button>
+              </h2>
+              <div id="faq-c2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small" style="line-height: 1.6;">
+                  Yes! All resume fields, study planner items, daily streaks, achievements, and scores are logged locally in your browser's <code class="text-cyan">localStorage</code>. This ensures your progress, changes, and resumes persist even if you close or reload the browser.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item bg-transparent py-3">
+              <h2 class="accordion-header" id="faq-h3">
+                <button class="accordion-button collapsed bg-transparent text-white border-0" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c3">
+                  Is PlacementPro free for students?
+                </button>
+              </h2>
+              <div id="faq-c3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small" style="line-height: 1.6;">
+                  Yes, all preparation zones (Aptitude, Technical, and Company Prep), materials, resume builders, and mock tests are fully free to use for student practice.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Placeholder -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Scroll-to-Top Button -->
+  <button id="backToTop" class="btn"><i class="bi bi-arrow-up-short"></i></button>
+
+  <!-- JS Dependencies -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load Testimonials
+      const feed = document.getElementById('testimonials-feed-box');
+      if (feed && window.placementData?.testimonials) {
+        feed.innerHTML = window.placementData.testimonials.map(item => `
+          <div class="col-md-4">
+            <div class="glass-panel p-4 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="fs-4 text-warning mb-2"><i class="bi bi-quote"></i></div>
+                <p class="text-secondary small italic mb-4">"${item.text}"</p>
+              </div>
+              <div class="d-flex align-items-center gap-3">
+                <img src="https://api.dicebear.com/7.x/pixel-art/svg?seed=${item.name}" alt="${item.name}" class="rounded-circle" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1);">
+                <div>
+                  <h6 class="mb-0 text-white fw-bold small">${item.name}</h6>
+                  <small class="text-muted" style="font-size: 0.75rem;">Placed at ${item.company} (${item.college})</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+    });
+
+    // Global Search Redirector
+    function handleGlobalSearch(event) {
+      event.preventDefault();
+      const query = document.getElementById('global-search-input').value.toLowerCase().trim();
+      if (!query) return;
+
+      // Determine where to redirect
+      if (['tcs', 'wipro', 'infosys', 'amazon', 'google'].some(comp => query.includes(comp))) {
+        window.location.href = `company.html`;
+      } else if (['c', 'python', 'java', 'c++', 'dbms', 'sql', 'dsa', 'structures'].some(tech => query.includes(tech))) {
+        window.location.href = `technical.html?search=${encodeURIComponent(query)}`;
+      } else {
+        window.location.href = `aptitude.html?search=${encodeURIComponent(query)}`;
+      }
+    }
+  </script>
+
+  <!-- App JS Files -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

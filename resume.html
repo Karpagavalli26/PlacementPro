@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Builder - PlacementPro</title>
+  <meta name="description" content="Build professional, ATS-optimized resumes. Select Modern, Creative or Professional templates, get autocomplete skill recommendations, and download PDFs.">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Custom Scrollbar for Form Panel */
+    .editor-panel {
+      max-height: 800px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="d-flex flex-column align-items-center">
+      <div class="spinner-glass mb-3"></div>
+      <h5 class="text-white fw-bold">Loading Resume Builder...</h5>
+    </div>
+  </div>
+
+  <!-- Navbar Placeholder -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- Main Content Container -->
+  <div class="container" style="margin-top: 100px; min-height: 80vh;">
+    
+    <!-- Title Header -->
+    <div class="row mb-4 slide-up">
+      <div class="col-12">
+        <div class="glass-panel p-4 d-flex flex-column flex-md-row align-items-center justify-content-between gap-3" style="background: linear-gradient(135deg, rgba(67,97,238,0.1) 0%, rgba(114,9,183,0.1) 100%);">
+          <div>
+            <h1 class="text-white mb-2"><i class="bi bi-file-earmark-person me-2 text-cyan"></i>Resume Builder</h1>
+            <p class="text-secondary mb-0">Build professional, clean, and ATS-friendly resumes. Your progress auto-saves to your local browser storage.</p>
+          </div>
+          <div class="d-flex gap-2">
+            <select class="form-select glass-input text-white border-info w-auto" id="templateSelector" style="min-width: 160px;">
+              <option value="modern">Modern Layout</option>
+              <option value="creative">Creative Layout</option>
+              <option value="professional">Professional Serif</option>
+            </select>
+            <button class="btn btn-primary-glass px-4" onclick="downloadResumePDF()"><i class="bi bi-printer me-2"></i>Download PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dual Panel Layout -->
+    <div class="row g-4 slide-up" style="animation-delay: 0.1s;">
+      
+      <!-- Editor Form (Left panel) -->
+      <div class="col-lg-5">
+        <div class="glass-panel p-4 editor-panel">
+          <h5 class="text-white mb-3 fw-bold border-bottom border-secondary border-opacity-10 pb-2"><i class="bi bi-pencil-square me-2 text-cyan"></i>Resume Details</h5>
+          
+          <!-- Personal Details -->
+          <div class="row g-3 mb-4">
+            <h6 class="text-cyan fw-bold mb-0">1. Contact Information</h6>
+            <div class="col-12">
+              <label class="form-label text-secondary small">Full Name</label>
+              <input type="text" class="form-control glass-input text-white" id="res-name" placeholder="John Doe">
+            </div>
+            <div class="col-12">
+              <label class="form-label text-secondary small">Professional Title</label>
+              <input type="text" class="form-control glass-input text-white" id="res-title" placeholder="e.g. Software Engineer Intern">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label text-secondary small">Email Address</label>
+              <input type="email" class="form-control glass-input text-white" id="res-email" placeholder="john.doe@email.com">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label text-secondary small">Phone Number</label>
+              <input type="text" class="form-control glass-input text-white" id="res-phone" placeholder="+91 XXXXX XXXXX">
+            </div>
+            <div class="col-12">
+              <label class="form-label text-secondary small">Location</label>
+              <input type="text" class="form-control glass-input text-white" id="res-location" placeholder="e.g. New Delhi, India">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label text-secondary small">LinkedIn Username</label>
+              <input type="text" class="form-control glass-input text-white" id="res-linkedin" placeholder="linkedin.com/in/username">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label text-secondary small">GitHub Username</label>
+              <input type="text" class="form-control glass-input text-white" id="res-github" placeholder="github.com/username">
+            </div>
+          </div>
+
+          <!-- Professional Summary -->
+          <div class="mb-4">
+            <h6 class="text-cyan fw-bold mb-2">2. Profile Summary</h6>
+            <textarea class="form-control glass-input text-white" id="res-summary" rows="3" placeholder="Brief outline of accomplishments and career drive..."></textarea>
+          </div>
+
+          <!-- Education -->
+          <div class="mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h6 class="text-cyan fw-bold mb-0">3. Education</h6>
+              <button class="btn btn-sm btn-secondary-glass py-1 px-2" onclick="addListItem('education')"><i class="bi bi-plus-lg me-1"></i>Add</button>
+            </div>
+            <div id="education-form-container"></div>
+          </div>
+
+          <!-- Work Experience -->
+          <div class="mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h6 class="text-cyan fw-bold mb-0">4. Work Experience</h6>
+              <button class="btn btn-sm btn-secondary-glass py-1 px-2" onclick="addListItem('experience')"><i class="bi bi-plus-lg me-1"></i>Add</button>
+            </div>
+            <div id="experience-form-container"></div>
+          </div>
+
+          <!-- Projects -->
+          <div class="mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h6 class="text-cyan fw-bold mb-0">5. Projects</h6>
+              <button class="btn btn-sm btn-secondary-glass py-1 px-2" onclick="addListItem('projects')"><i class="bi bi-plus-lg me-1"></i>Add</button>
+            </div>
+            <div id="projects-form-container"></div>
+          </div>
+
+          <!-- Skills -->
+          <div class="mb-3">
+            <h6 class="text-cyan fw-bold mb-2">6. Technical Skills</h6>
+            <textarea class="form-control glass-input text-white mb-2" id="res-skills" rows="2" placeholder="Comma-separated (e.g. React.js, Node.js, C++)"></textarea>
+            <label class="form-label text-secondary small mb-1">Quick Suggestions:</label>
+            <div class="d-flex flex-wrap" id="skills-suggestions"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Preview Panel (Right panel) -->
+      <div class="col-lg-7">
+        <div class="glass-panel p-3" style="background: rgba(30,41,59,0.3);">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="text-secondary small"><i class="bi bi-eye-fill me-1"></i>Dynamic Print Preview</span>
+            <span class="badge bg-warning-glass text-warning small"><i class="bi bi-shield-fill-check me-1"></i>A4 Standard Compatible</span>
+          </div>
+          <div id="resumePreviewArea" data-resume-template="modern">
+            <!-- Dynamically generated document injected via resume.js -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer Placeholder -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Scroll-to-Top Button -->
+  <button id="backToTop" class="btn"><i class="bi bi-arrow-up-short"></i></button>
+
+  <!-- JS Dependencies -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- App JS Files -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/resume.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - PlacementPro</title>
+  <meta name="description" content="Access your PlacementPro profile dashboard, review streaks, continue roadmap tasks, and check leaderboard status.">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .auth-container {
+      max-width: 450px;
+      margin-top: 100px;
+      margin-bottom: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="d-flex flex-column align-items-center">
+      <div class="spinner-glass mb-3"></div>
+      <h5 class="text-white fw-bold">Opening Login...</h5>
+    </div>
+  </div>
+
+  <!-- Navbar Placeholder -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- Main Container -->
+  <div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    
+    <div class="auth-container w-100 slide-up">
+      <div class="glass-panel p-5">
+        
+        <div class="text-center mb-4">
+          <div class="fs-1 text-cyan mb-2">
+            <i class="bi bi-person-lock"></i>
+          </div>
+          <h3 class="text-white fw-bold">Welcome Back</h3>
+          <p class="text-secondary small">Access your Student Prep Console</p>
+        </div>
+
+        <form id="login-form-handler" onsubmit="handleUserLogin(event)">
+          
+          <div class="mb-3">
+            <label class="form-label text-secondary small">Email Address</label>
+            <input type="email" class="form-control glass-input text-white" id="login-email" placeholder="alex@email.com" required>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label text-secondary small">Password</label>
+            <div class="input-group">
+              <input type="password" class="form-control glass-input text-white" id="login-password" placeholder="••••••••" required>
+              <button class="btn btn-outline-secondary border-secondary border-opacity-25" type="button" onclick="togglePassView('login-password', this)"><i class="bi bi-eye-fill text-secondary"></i></button>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-4 small text-secondary">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="remember-me">
+              <label class="form-check-label" for="remember-me">Remember me</label>
+            </div>
+            <a href="#" onclick="showNotification('Reset Password', 'Password recovery link has been simulated.', 'info')" class="text-cyan">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary-glass w-100 py-3 mb-3"><i class="bi bi-box-arrow-in-right me-2"></i>Sign In</button>
+          
+          <button type="button" class="btn btn-secondary-glass w-100 py-2 mb-3 small" onclick="loginGuestUser()"><i class="bi bi-person-fill me-2 text-cyan"></i>Login as Guest Demo</button>
+
+        </form>
+
+        <div class="text-center mt-3 text-secondary small">
+          Don't have an account? <a href="register.html" class="text-purple fw-semibold">Sign Up Free</a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer Placeholder -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Scroll-to-Top Button -->
+  <button id="backToTop" class="btn"><i class="bi bi-arrow-up-short"></i></button>
+
+  <!-- JS Dependencies -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    function togglePassView(id, btn) {
+      const el = document.getElementById(id);
+      const icon = btn.querySelector('i');
+      if (el.type === 'password') {
+        el.type = 'text';
+        icon.className = 'bi bi-eye-slash-fill text-secondary';
+      } else {
+        el.type = 'password';
+        icon.className = 'bi bi-eye-fill text-secondary';
+      }
+    }
+
+    function handleUserLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const pass = document.getElementById('login-password').value;
+
+      // Check registered users list in local storage
+      const registered = JSON.parse(localStorage.getItem('users_list')) || [];
+      const user = registered.find(u => u.email === email && u.pass === pass);
+
+      if (user) {
+        localStorage.setItem('currentUser', JSON.stringify({
+          name: user.name,
+          college: user.college,
+          branch: user.branch,
+          batch: user.batch,
+          streak: 1
+        }));
+        showNotification('Success', 'Welcome back! Logging you in...', 'success');
+        setTimeout(() => window.location.href = 'dashboard.html', 1200);
+      } else if (email === 'alex@email.com' && pass === 'password') {
+        loginGuestUser();
+      } else {
+        showNotification('Auth Error', 'Invalid email address or password.', 'danger');
+      }
+    }
+
+    function loginGuestUser() {
+      localStorage.setItem('currentUser', JSON.stringify({
+        name: "Alex Mercer",
+        college: "State Institute of Technology",
+        branch: "Computer Science",
+        batch: "2027",
+        streak: 5
+      }));
+      showNotification('Guest Mode', 'Logging in as Demo User...', 'success');
+      setTimeout(() => window.location.href = 'dashboard.html', 1200);
+    }
+  </script>
+
+  <!-- App JS Files -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
