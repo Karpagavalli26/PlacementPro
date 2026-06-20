@@ -1,0 +1,391 @@
+/* PlacementPro Premium Design System */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Light Theme Variables */
+  --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  
+  --accent-primary: #4361ee;
+  --accent-secondary: #7209b7;
+  --accent-success: #10b981;
+  --accent-warning: #f59e0b;
+  --accent-danger: #ef4444;
+  --accent-cyan: #06b6d4;
+
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-shadow: rgba(31, 38, 135, 0.08);
+  --glass-glow: rgba(67, 97, 238, 0.15);
+  
+  --card-border-radius: 16px;
+  --transition-smooth: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+[data-theme="dark"] {
+  /* Dark Theme Variables */
+  --bg-gradient: linear-gradient(135deg, #090d16 0%, #111827 100%);
+  --bg-primary: #090d16;
+  --bg-secondary: #111827;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  
+  --accent-primary: #06b6d4;
+  --accent-secondary: #a855f7;
+  --accent-success: #10b981;
+  --accent-warning: #fbbf24;
+  --accent-danger: #f87171;
+  --accent-cyan: #22d3ee;
+
+  --glass-bg: rgba(17, 24, 39, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-shadow: rgba(0, 0, 0, 0.4);
+  --glass-glow: rgba(6, 182, 212, 0.15);
+}
+
+/* Global Reset & Typography */
+body {
+  font-family: var(--font-body);
+  background: var(--bg-gradient);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: var(--transition-smooth);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+a:hover {
+  color: var(--accent-secondary);
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 var(--glass-shadow);
+  border-radius: var(--card-border-radius);
+  transition: var(--transition-smooth);
+}
+.glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 12px 40px 0 var(--glass-shadow), 0 0 15px 0 var(--glass-glow);
+}
+
+.glass-nav {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 20px 0 var(--glass-shadow);
+  transition: var(--transition-smooth);
+}
+
+/* Premium Buttons */
+.btn-primary-glass {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  color: #ffffff !important;
+  border: none;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 10px 24px;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+}
+.btn-primary-glass:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(67, 97, 238, 0.5), 0 0 10px rgba(114, 9, 183, 0.3);
+}
+
+.btn-secondary-glass {
+  background: var(--glass-bg);
+  color: var(--text-primary) !important;
+  border: 1px solid var(--glass-border);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 10px 24px;
+  transition: var(--transition-smooth);
+}
+.btn-secondary-glass:hover {
+  background: var(--text-primary);
+  color: var(--bg-primary) !important;
+  transform: translateY(-2px);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 5px var(--accent-primary); }
+  50% { box-shadow: 0 0 20px var(--accent-primary); }
+  100% { box-shadow: 0 0 5px var(--accent-primary); }
+}
+
+.fade-in { animation: fadeIn 0.8s ease forwards; }
+.slide-up { animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.pulse-glow { animation: pulseGlow 2s infinite ease-in-out; }
+
+/* Preloader */
+#preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--bg-gradient);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.5s ease;
+}
+.spinner-glass {
+  width: 60px;
+  height: 60px;
+  border: 4px solid var(--glass-border);
+  border-top-color: var(--accent-primary);
+  border-bottom-color: var(--accent-secondary);
+  border-radius: 50%;
+  animation: spin 1s infinite linear;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Scroll-to-Top */
+#backToTop {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 15px var(--glass-shadow);
+}
+#backToTop.show {
+  opacity: 1;
+  visibility: visible;
+}
+#backToTop:hover {
+  transform: translateY(-5px);
+  background: var(--accent-primary);
+  color: white;
+}
+
+/* Dashboard Progress and Roadmap */
+.roadmap-container {
+  position: relative;
+  padding: 20px 0;
+}
+.roadmap-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(to bottom, var(--accent-primary), var(--accent-secondary));
+  transform: translateX(-50%);
+}
+.roadmap-step {
+  display: flex;
+  margin-bottom: 40px;
+  position: relative;
+}
+.roadmap-step-left { justify-content: flex-end; text-align: right; }
+.roadmap-step-right { justify-content: flex-start; text-align: left; }
+
+.roadmap-card {
+  width: 45%;
+}
+.roadmap-badge {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  border: 4px solid var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  box-shadow: 0 0 10px rgba(67, 97, 238, 0.5);
+}
+
+/* Resume Templates Print Preview & Grid */
+#resumePreviewArea {
+  min-height: 800px;
+  background: #ffffff;
+  color: #333333;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  transition: var(--transition-smooth);
+}
+#resumePreviewArea[data-resume-template="modern"] {
+  border-top: 8px solid var(--accent-primary);
+}
+#resumePreviewArea[data-resume-template="creative"] {
+  border-left: 15px solid var(--accent-secondary);
+}
+#resumePreviewArea[data-resume-template="professional"] {
+  font-family: 'Times New Roman', Times, serif;
+}
+
+/* Navigation Custom Elements */
+.nav-link {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: var(--transition-smooth);
+}
+.nav-link:hover, .nav-link.active {
+  color: var(--accent-primary) !important;
+}
+
+/* Glass Inputs */
+.glass-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary) !important;
+  border-radius: 10px;
+  padding: 10px 15px;
+  transition: var(--transition-smooth);
+}
+[data-theme="light"] .glass-input {
+  background: rgba(0, 0, 0, 0.02);
+}
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 0.25rem var(--glass-glow);
+  outline: none;
+}
+
+/* Badge Layouts */
+.badge-glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+/* Custom Notification Dropdown styling */
+.notification-bell {
+  position: relative;
+  cursor: pointer;
+}
+.notification-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-danger);
+  border-radius: 50%;
+}
+.notification-menu {
+  width: 320px;
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* Layout modifications for responsive elements */
+@media (max-width: 991.98px) {
+  .roadmap-line {
+    left: 20px;
+  }
+  .roadmap-step {
+    flex-direction: column;
+    padding-left: 50px;
+  }
+  .roadmap-step-left, .roadmap-step-right {
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .roadmap-card {
+    width: 100%;
+  }
+  .roadmap-badge {
+    left: 20px;
+    transform: translateX(-50%);
+  }
+}
+
+/* Print styles specifically for Resume builder output */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #resumePreviewArea, #resumePreviewArea * {
+    visibility: visible;
+  }
+  #resumePreviewArea {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+  }
+}
